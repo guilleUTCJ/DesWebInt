@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOMPurify Example</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>DOMPurify example 2</h1>
+        <p>Captura el nombre de la cuenta</p>
+
+        <label for="nombre">Nombre de la cuenta:</label>
+        <input type="text" id="nombre"><br><br>
+
+        <button id="arreglar">Arreglar</button><br><br>
+
+        <p>Resultado:</p>
+        <div id="salida"></div>
+    </div>
+
+    <script>
+        // 1. Obtenemos las referencias a los elementos del DOM
+        const salidaSpan = document.getElementById('salida');
+        const botonArreglar = document.getElementById('arreglar');
+        const userInput = document.getElementById('nombre');
+        // 2. Definimos la función que hace el trabajo sucio (limpiar)
+        function actualizarSalida() {
+            const nombreCuenta = userInput.value;
+            // Sanitizar con DOMPurify
+            const nombreLimpio = DOMPurify.sanitize(nombreCuenta);
+            // 3. Mostramos el resultado
+            salidaSpan.innerHTML = nombreLimpio; 
+            console.log("Entrada original:", nombreCuenta);
+            console.log("Salida limpia:", nombreLimpio);
+        }
+
+        // 4. Agregamos el "Event Listener" para que el botón funcione al hacer click
+        botonArreglar.addEventListener('click', actualizarSalida);
+    </script>
+</body>
+</html>
